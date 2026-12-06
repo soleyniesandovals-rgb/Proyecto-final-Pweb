@@ -109,7 +109,31 @@ const login = async (req, res) => {
   }
 };
 
+// Devuelve los datos del usuario autenticado
+const perfil = async (req, res) => {
+  try {
+    const usuario = await Usuario.findById(req.usuario.id);
+
+    if (!usuario) {
+      return res.status(404).json({ mensaje: 'Usuario no encontrado' });
+    }
+
+    return res.status(200).json({
+      usuario: {
+        id: usuario._id,
+        nombre: usuario.nombre,
+        email: usuario.email,
+        rol: usuario.rol,
+        fechaRegistro: usuario.fechaRegistro,
+      },
+    });
+  } catch (error) {
+    return res.status(500).json({ mensaje: 'Error en el servidor' });
+  }
+};
+
 module.exports = {
   registro,
   login,
+  perfil,
 };
