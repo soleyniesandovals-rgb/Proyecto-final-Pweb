@@ -38,7 +38,7 @@ const PORT = process.env.PORT || 3000;
 const iniciarServidor = async () => {
   await conectarDB();
   app.listen(PORT, () => {
-    console.log(`🚀 Servidor escuchando en el puerto ${PORT}`);
+    console.log(`Servidor escuchando en el puerto ${PORT}`);
   });
 };
 
