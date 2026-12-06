@@ -22,7 +22,7 @@ app.get('/', (req, res) => {
 });
 
 // Montaje de rutas (se habilitarán cuando se implementen los módulos)
-// app.use('/auth', require('./routes/authRoutes'));
+app.use('/auth', require('./routes/authRoutes'));
 // app.use('/productos', require('./routes/productoRoutes'));
 // app.use('/pedidos', require('./routes/pedidoRoutes'));
 
@@ -38,7 +38,7 @@ const PORT = process.env.PORT || 3000;
 const iniciarServidor = async () => {
   await conectarDB();
   app.listen(PORT, () => {
-    console.log(`🚀 Servidor escuchando en el puerto ${PORT}`);
+    console.log(`Servidor escuchando en el puerto ${PORT}`);
   });
 };
 
