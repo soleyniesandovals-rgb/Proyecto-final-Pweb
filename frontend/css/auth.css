@@ -251,6 +251,12 @@ body {
   color: #7f93ad;
 }
 
+/* Oculta el botón nativo de mostrar contraseña de Microsoft Edge */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
 .campo-input:hover {
   border-color: rgba(255, 255, 255, 0.3);
 }
@@ -299,6 +305,7 @@ body {
 .boton-ojo svg {
   width: 20px;
   height: 20px;
+  pointer-events: none;
 }
 
 /* Estado de error en campos */
