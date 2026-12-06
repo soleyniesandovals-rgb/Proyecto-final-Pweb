@@ -21,7 +21,7 @@ Tienda en línea con backend en Node.js, Express, MongoDB (Mongoose) y JWT, orga
 1. Clonar el repositorio:
 
    ```bash
-   git clone <URL_DEL_REPOSITORIO>
+   git clone <(https://github.com/soleyniesandovals-rgb/Proyecto-final-Pweb)>
    ```
 
 2. Entrar a la carpeta del backend:
