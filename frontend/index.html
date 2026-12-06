@@ -1,0 +1,50 @@
+<!-- Página temporal de prueba de sesión. La reemplaza el área 2. -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo temporal - Mi Tienda</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 24px;
+      color: #1c2b45;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    nav a {
+      color: #1f5fae;
+    }
+  </style>
+</head>
+<body>
+  <nav id="nav"></nav>
+
+  <h1>Catálogo (página temporal, la reemplaza el área 2)</h1>
+
+  <p id="info-sesion">No hay sesión iniciada.</p>
+
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderizarNav();
+
+      const info = document.getElementById('info-sesion');
+      const usuario = obtenerUsuario();
+
+      if (estaLogueado() && usuario) {
+        info.textContent = 'Sesión iniciada: ' + usuario.nombre + ' (' + usuario.rol + ')';
+      }
+    });
+  </script>
+</body>
+</html>

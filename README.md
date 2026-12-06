@@ -21,22 +21,28 @@ Tienda en línea con backend en Node.js, Express, MongoDB (Mongoose) y JWT, orga
 1. Clonar el repositorio:
 
    ```bash
-   git clone <(https://github.com/soleyniesandovals-rgb/Proyecto-final-Pweb)>
+   git clone https://github.com/soleyniesandovals-rgb/Proyecto-final-Pweb.git
    ```
 
-2. Entrar a la carpeta del backend:
+2. Entrar a la carpeta del proyecto:
+
+   ```bash
+   cd Proyecto-final-Pweb
+   ```
+
+3. Entrar a la carpeta del backend:
 
    ```bash
    cd backend
    ```
 
-3. Instalar las dependencias:
+4. Instalar las dependencias:
 
    ```bash
    npm install
    ```
 
-4. Crear el archivo `.env` a partir de `.env.example` y llenar los valores:
+5. Crear el archivo `.env` a partir de `.env.example` y llenar los valores:
 
    ```bash
    cp .env.example .env
@@ -50,13 +56,13 @@ Tienda en línea con backend en Node.js, Express, MongoDB (Mongoose) y JWT, orga
 
    Luego editar `.env` con los valores correspondientes (ver la sección de variables de entorno).
 
-5. Cargar los datos iniciales (usuarios de prueba, productos, etc.):
+6. Cargar los datos iniciales (usuarios de prueba, productos, etc.):
 
    ```bash
    npm run seed
    ```
 
-6. Iniciar el servidor en modo desarrollo:
+7. Iniciar el servidor en modo desarrollo:
 
    ```bash
    npm run dev
@@ -64,9 +70,11 @@ Tienda en línea con backend en Node.js, Express, MongoDB (Mongoose) y JWT, orga
 
    El servidor queda disponible en `http://localhost:3000`.
 
-7. Abrir el frontend:
+8. Abrir el frontend:
 
-   Pendiente: instrucciones del frontend.
+   - Con el backend corriendo, abrir la carpeta `frontend` en Visual Studio Code.
+   - Abrir `frontend/index.html` con la extensión Live Server (clic derecho, Open with Live Server).
+   - El frontend se comunica con el backend en `http://localhost:3000`.
 
 ## Variables de entorno
 
@@ -85,7 +93,9 @@ El archivo `.env` nunca se sube a GitHub. Solo se versiona `.env.example` como p
 | Rol | Email | Contraseña |
 | --- | --- | --- |
 | Admin | admin@tienda.com | admin123 |
-| Cliente | Pendiente | Pendiente (lo define el seed del área 4) |
+| Cliente | cliente@tienda.com | cliente123 |
+
+Estos usuarios se crean al ejecutar npm run seed. Antes de ejecutarlo no existen.
 
 ## Endpoints
 
@@ -185,13 +195,23 @@ Proyecto-final-Pweb/
 │   ├── routes/
 │   │   └── authRoutes.js
 │   ├── uploads/
-│   │   └── .gitkeep
 │   ├── .env.example
 │   ├── app.js
-│   └── package.json
+│   ├── package.json
+│   ├── package-lock.json
+│   └── seed.js (pendiente, área 4)
 └── frontend/
     ├── css/
-    │   └── .gitkeep
-    └── js/
-        └── .gitkeep
+    │   └── auth.css
+    ├── img/
+    │   └── fondo.jpg
+    ├── js/
+    │   ├── api.js
+    │   ├── auth.js
+    │   ├── formulario.js
+    │   ├── login.js
+    │   └── registro.js
+    ├── index.html
+    ├── login.html
+    └── registro.html
 ```
