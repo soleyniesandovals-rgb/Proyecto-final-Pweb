@@ -1,0 +1,84 @@
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 24px;
+  color: var(--color-texto-suave);
+}
+.admin-nav a { color: var(--color-texto); text-decoration: none; }
+.admin-nav a:hover { color: var(--color-primario-hover); }
+
+.admin-contenedor { width: 100%; max-width: 1100px; margin: 0 auto; }
+.admin-titulo { font-family: var(--fuente-titulo); margin: 0 0 20px; }
+
+.admin-pestanas { display: flex; gap: 8px; margin-bottom: 16px; }
+.admin-pestana {
+  padding: 10px 20px;
+  border: 1px solid var(--color-tarjeta-borde);
+  border-radius: var(--radio-input);
+  background: var(--color-input-fondo);
+  color: var(--color-texto);
+  cursor: pointer;
+  font-family: var(--fuente-base);
+}
+.admin-pestana.activa { background: var(--color-primario); border-color: var(--color-primario); }
+
+.admin-tarjeta {
+  background: var(--color-tarjeta);
+  border: 1px solid var(--color-tarjeta-borde);
+  border-radius: var(--radio-tarjeta);
+  padding: 24px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(8px);
+}
+
+.admin-mensaje { padding: 12px 16px; border-radius: var(--radio-input); margin: 0 0 16px; }
+.admin-mensaje.error { background: var(--color-error-fondo); color: var(--color-error); }
+.admin-mensaje.exito { background: var(--color-exito-fondo); color: var(--color-exito); }
+
+.admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.admin-tarjeta label { display: block; margin-bottom: 16px; color: var(--color-texto-suave); font-size: 0.9rem; }
+.admin-tarjeta input,
+.admin-tarjeta textarea,
+.admin-tarjeta select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: var(--color-input-fondo);
+  border: 1px solid var(--color-input-borde);
+  border-radius: var(--radio-input);
+  color: var(--color-texto);
+  font-family: var(--fuente-base);
+}
+.admin-tarjeta select option { color: #1c2b45; }
+.admin-tarjeta input:focus,
+.admin-tarjeta textarea:focus,
+.admin-tarjeta select:focus { outline: none; border-color: var(--color-input-foco); }
+.admin-ayuda { color: var(--color-texto-suave); }
+
+.admin-botones { display: flex; gap: 12px; margin-top: 16px; }
+.admin-boton {
+  padding: 10px 22px;
+  border: none;
+  border-radius: var(--radio-input);
+  background: var(--color-primario);
+  color: #fff;
+  cursor: pointer;
+  font-family: var(--fuente-base);
+  transition: background var(--transicion);
+}
+.admin-boton:hover { background: var(--color-primario-hover); }
+.admin-boton.secundario { background: var(--color-input-fondo); border: 1px solid var(--color-input-borde); }
+.admin-boton.peligro { background: rgba(255, 122, 122, 0.25); color: var(--color-error); }
+.admin-boton.pequeno { padding: 6px 12px; font-size: 0.85rem; }
+
+.admin-tabla-caja { overflow-x: auto; padding: 8px 16px; }
+.admin-tabla { width: 100%; border-collapse: collapse; }
+.admin-tabla th,
+.admin-tabla td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--color-tarjeta-borde); vertical-align: middle; }
+.admin-tabla th { color: var(--color-texto-suave); font-weight: 600; font-size: 0.85rem; }
+.admin-foto { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; }
+.admin-acciones { display: flex; gap: 8px; }
+.admin-vacio { text-align: center; color: var(--color-texto-suave); }

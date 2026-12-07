@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de administración - Mi Tienda</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="capa-fondo">
+    <nav id="nav" class="admin-nav"></nav>
+
+    <main class="admin-contenedor">
+      <h1 class="admin-titulo">Panel de administración</h1>
+
+      <div class="admin-pestanas">
+        <button type="button" class="admin-pestana activa" data-seccion="productos">Productos</button>
+        <button type="button" class="admin-pestana" data-seccion="pedidos">Pedidos</button>
+      </div>
+
+      <p id="mensaje" class="admin-mensaje" hidden></p>
+
+      <section id="seccion-productos">
+        <form id="form-producto" class="admin-tarjeta" novalidate>
+          <h2 id="titulo-form">Nuevo producto</h2>
+          <input type="hidden" id="producto-id">
+
+          <div class="admin-grid">
+            <label>Nombre
+              <input type="text" id="nombre" required>
+            </label>
+            <label>Categoría
+              <input type="text" id="categoria" required>
+            </label>
+            <label>Precio
+              <input type="number" id="precio" min="0.01" step="0.01" required>
+            </label>
+            <label>Stock
+              <input type="number" id="stock" min="0" step="1" required>
+            </label>
+          </div>
+
+          <label>Descripción
+            <textarea id="descripcion" rows="3" required></textarea>
+          </label>
+
+          <label>Foto del producto
+            <input type="file" id="imagen" accept="image/*">
+          </label>
+          <small id="ayuda-imagen" class="admin-ayuda">La foto es obligatoria al crear.</small>
+
+          <div class="admin-botones">
+            <button type="submit" class="admin-boton" id="btn-guardar">Guardar producto</button>
+            <button type="button" class="admin-boton secundario" id="btn-cancelar" hidden>Cancelar edición</button>
+          </div>
+        </form>
+
+        <div class="admin-tarjeta admin-tabla-caja">
+          <table class="admin-tabla">
+            <thead>
+              <tr>
+                <th>Foto</th><th>Nombre</th><th>Categoría</th>
+                <th>Precio</th><th>Stock</th><th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-productos"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="seccion-pedidos" hidden>
+        <div class="admin-tarjeta admin-tabla-caja">
+          <table class="admin-tabla">
+            <thead>
+              <tr>
+                <th>Fecha</th><th>Cliente</th><th>Productos</th>
+                <th>Total</th><th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-pedidos"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
