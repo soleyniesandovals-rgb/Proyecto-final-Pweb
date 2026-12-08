@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del producto - Mi Tienda</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/catalogo.css">
+</head>
+<body>
+    <div class="capa-fondo">
+        <header class="barra-superior">
+            <a class="marca" href="index.html">Mi Tienda</a>
+            <nav class="nav" id="nav"></nav>
+        </header>
+
+        <main class="contenedor">
+            <a class="enlace-volver" href="index.html">&larr; Volver al catálogo</a>
+
+            <p class="mensaje-estado" id="mensaje-estado">Cargando producto...</p>
+            <section class="detalle" id="detalle-producto"></section>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/productos-comun.js"></script>
+    <script src="js/detalle.js"></script>
+</body>
+</html>
