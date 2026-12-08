@@ -155,4 +155,148 @@ Ejemplo de búsqueda y filtro:
 GET /productos?buscar=mouse&categoria=accesorios
 ```
 
-Para crear o editar un producto, la petición se envía como `multipart/form-data` con los campos `nombre`, `descripcion`, `precio`, `categoria`, `stock` y la foto en el campo `imagen` (JPG, PNG, WEBP o GIF, máximo 5 MB). Las fotos se guardan en `backend/uploads/`, se sirven en `http://localhost:3000/uploads/
+Para crear o editar un producto, la petición se envía como `multipart/form-data` con los campos `nombre`, `descripcion`, `precio`, `categoria`, `stock` y la foto en el campo `imagen` (JPG, PNG, WEBP o GIF, máximo 5 MB). Las fotos se guardan en `backend/uploads/`, se sirven en `http://localhost:3000/uploads/<archivo>` y en la base de datos se guarda la ruta (por ejemplo, `uploads/mouse.jpg`).
+
+### Pedidos
+
+| Método | Ruta | Descripción | Acceso |
+| --- | --- | --- | --- |
+| POST | `/pedidos` | Crear un pedido desde el carrito. | Cliente |
+| GET | `/pedidos/mis-pedidos` | Historial de pedidos del cliente. | Cliente |
+| GET | `/pedidos` | Listar todos los pedidos, con el nombre del cliente. | Admin |
+| PUT | `/pedidos/:id/estado` | Cambiar el estado de un pedido. | Admin |
+
+Cuerpo para crear un pedido:
+
+```json
+{ "items": [ { "producto": "<id del producto>", "cantidad": 2 } ] }
+```
+
+Cuerpo para cambiar el estado (`pendiente`, `enviado` o `entregado`):
+
+```json
+{ "estado": "enviado" }
+```
+
+Reglas de negocio:
+
+- El backend recalcula el total con los precios de la base de datos; no confía en los precios que envía el navegador.
+- Al crear un pedido se descuenta el stock de cada producto. Si no hay stock suficiente, el pedido se rechaza con código 400 y un mensaje claro.
+- Un cliente solo puede ver sus propios pedidos. Solo el admin ve todos.
+- Las rutas de administración se protegen en el backend con los middlewares de JWT y de rol, no solo ocultando botones en el frontend.
+- Ninguna contraseña se guarda ni se devuelve en texto plano.
+
+## Panel de administración
+
+La pantalla `frontend/admin.html` solo está disponible para el rol admin. Si no hay sesión, redirige al login, y si el usuario es cliente, lo regresa al inicio. Tiene dos secciones:
+
+- **Productos:** tabla con foto, nombre, categoría, precio y stock, con botones para editar y eliminar, y un formulario para crear y editar productos con foto.
+- **Pedidos:** lista de todos los pedidos con fecha, cliente, productos, total y un selector para cambiar el estado.
+
+## Códigos de respuesta usados
+
+| Código | Significado |
+| --- | --- |
+| 200 | OK. La solicitud se procesó correctamente (por ejemplo, login exitoso, listado u operación de edición). |
+| 201 | Created. El recurso se creó correctamente (por ejemplo, registro de usuario, producto o pedido). |
+| 400 | Bad Request. Los datos enviados son inválidos o faltan campos obligatorios (por ejemplo, stock insuficiente o precio igual a 0). |
+| 401 | Unauthorized. No se envió el token, o el token es inválido o expiró, o las credenciales son incorrectas. |
+| 403 | Forbidden. El usuario está autenticado pero no tiene el rol necesario para la acción. |
+| 404 | Not Found. El producto o el pedido no existe. |
+| 409 | Conflict. Ya existe un recurso con esos datos (por ejemplo, un email ya registrado). |
+
+## Guía para el equipo
+
+### Proteger rutas
+
+Los middlewares `verificarToken` y `verificarRol` se encuentran en `backend/middlewares/authMiddleware.js`.
+
+- `verificarToken` valida el token JWT enviado en el encabezado `Authorization: Bearer <token>` y coloca los datos del usuario en `req.usuario`.
+- `verificarRol('admin')` o `verificarRol('cliente')` restringe el acceso según el rol del usuario autenticado.
+
+`req.usuario` tiene la forma `{ id, rol, nombre }`.
+
+Ejemplo de una ruta solo para admin:
+
+```js
+const express = require('express');
+const { verificarToken, verificarRol } = require('../middlewares/authMiddleware');
+
+const router = express.Router();
+
+// Solo usuarios con rol admin
+router.get('/admin', verificarToken, verificarRol('admin'), (req, res) => {
+  res.json({ mensaje: `Bienvenido administrador ${req.usuario.nombre}` });
+});
+
+module.exports = router;
+```
+
+### Contraseñas en el seed
+
+Importante: el modelo `Usuario` NO encripta la contraseña automáticamente. Al crear usuarios desde `seed.js` hay que encriptarla manualmente con `bcrypt` antes de guardar:
+
+```js
+const bcrypt = require('bcryptjs');
+
+const passwordEncriptada = await bcrypt.hash('clave', 10);
+```
+
+## Estructura del proyecto
+
+```text
+Proyecto-final-Pweb/
+├── README.md
+├── backend/
+│   ├── config/
+│   │   └── db.js
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   ├── pedidoController.js
+│   │   └── productoController.js
+│   ├── middlewares/
+│   │   ├── authMiddleware.js
+│   │   └── upload.js
+│   ├── models/
+│   │   ├── Pedido.js
+│   │   ├── Producto.js
+│   │   └── Usuario.js
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── pedidoRoutes.js
+│   │   └── productoRoutes.js
+│   ├── uploads/            (fotos de los productos)
+│   ├── .env.example
+│   ├── app.js
+│   ├── package.json
+│   ├── package-lock.json
+│   └── seed.js
+└── frontend/
+    ├── css/
+    │   ├── admin.css
+    │   ├── auth.css
+    │   ├── carrito.css
+    │   ├── catalogo.css
+    │   └── pedidos.css
+    ├── img/
+    │   └── fondo.jpg
+    ├── js/
+    │   ├── admin.js
+    │   ├── api.js
+    │   ├── auth.js
+    │   ├── carrito.js
+    │   ├── catalogo.js
+    │   ├── detalle.js
+    │   ├── formulario.js
+    │   ├── login.js
+    │   ├── pedidos.js
+    │   ├── productos-comun.js
+    │   └── registro.js
+    ├── admin.html
+    ├── carrito.html
+    ├── detalle.html
+    ├── index.html
+    ├── login.html
+    ├── pedidos.html
+    └── registro.html
+```
