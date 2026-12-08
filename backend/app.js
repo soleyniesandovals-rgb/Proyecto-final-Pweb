@@ -24,7 +24,7 @@ app.get('/', (req, res) => {
 // Montaje de rutas (se habilitarán cuando se implementen los módulos)
 app.use('/auth', require('./routes/authRoutes'));
 app.use('/productos', require('./routes/productoRoutes'));
-// app.use('/pedidos', require('./routes/pedidoRoutes'));
+app.use('/pedidos', require('./routes/pedidoRoutes'));
 
 // Manejador para rutas no encontradas (404)
 app.use((req, res) => {
