@@ -1,0 +1,109 @@
+/* Estilos de la pantalla Mis pedidos (usa las variables de catalogo.css) */
+
+.lista-pedidos {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.pedido-tarjeta {
+  padding: 20px 24px;
+  background: var(--color-tarjeta);
+  border: 1px solid var(--color-tarjeta-borde);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+}
+
+.pedido-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.pedido-numero {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.pedido-fecha {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+.pedido-estado {
+  padding: 5px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.estado-pendiente {
+  color: #ffd27a;
+}
+
+.estado-enviado {
+  color: #7eb2ff;
+}
+
+.estado-entregado {
+  color: var(--color-exito);
+}
+
+.pedido-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-tarjeta-borde);
+}
+
+.pedido-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 130px;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-tarjeta-borde);
+}
+
+.pedido-item-detalle {
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+.pedido-item-subtotal {
+  text-align: right;
+  font-weight: 600;
+}
+
+.pedido-pie {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 1.15rem;
+}
+
+.mensaje-estado a {
+  color: var(--color-primario-hover);
+}
+
+@media (max-width: 760px) {
+  .pedido-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .pedido-item-detalle {
+    grid-column: 1;
+  }
+
+  .pedido-item-subtotal {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}

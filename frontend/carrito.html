@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - Mi Tienda</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/catalogo.css">
+    <link rel="stylesheet" href="css/carrito.css">
+</head>
+<body>
+    <div class="capa-fondo">
+        <header class="barra-superior">
+            <a class="marca" href="index.html">Mi Tienda</a>
+            <nav class="nav" id="nav"></nav>
+        </header>
+
+        <main class="contenedor">
+            <h1 class="titulo-pagina">Carrito</h1>
+            <p class="subtitulo-pagina">Revisa tus productos antes de realizar el pedido.</p>
+
+            <p class="mensaje-estado" id="mensaje-estado">Cargando carrito...</p>
+
+            <section class="lista-carrito" id="lista-carrito"></section>
+
+            <aside class="resumen-carrito" id="resumen" hidden>
+                <p class="resumen-linea">Productos: <span id="cantidad-productos"></span></p>
+                <p class="resumen-total">Total: <strong id="total-carrito"></strong></p>
+                <button class="boton-agregar" type="button" id="btn-pedido">Realizar pedido</button>
+            </aside>
+
+            <section class="pedido-exito" id="pedido-exito" hidden>
+                <h2>¡Pedido realizado!</h2>
+                <p id="texto-exito"></p>
+                <a class="boton-agregar enlace-boton" href="pedidos.html">Ver mis pedidos</a>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/productos-comun.js"></script>
+    <script src="js/carrito.js"></script>
+</body>
+</html>
