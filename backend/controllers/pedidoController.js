@@ -111,4 +111,49 @@ const misPedidos = async (req, res) => {
   }
 };
 
-module.exports = { crear, misPedidos };
+// GET /pedidos (solo admin): lista todos los pedidos con el nombre del cliente
+const listarTodos = async (req, res) => {
+  try {
+    const pedidos = await Pedido.find()
+      .populate('usuario', 'nombre email')
+      .sort({ fecha: -1 });
+    return res.status(200).json(pedidos);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ mensaje: 'Error del servidor' });
+  }
+};
+
+// PUT /pedidos/:id/estado (solo admin)
+// Recibe: { "estado": "enviado" }
+const cambiarEstado = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { estado } = req.body;
+
+    if (!idValido(id)) {
+      return res.status(400).json({ mensaje: 'ID de pedido no válido' });
+    }
+
+    if (!['pendiente', 'enviado', 'entregado'].includes(estado)) {
+      return res.status(400).json({ mensaje: 'El estado debe ser "pendiente", "enviado" o "entregado"' });
+    }
+
+    const pedido = await Pedido.findByIdAndUpdate(
+      id,
+      { estado },
+      { new: true, runValidators: true }
+    ).populate('usuario', 'nombre email');
+
+    if (!pedido) {
+      return res.status(404).json({ mensaje: 'Pedido no encontrado' });
+    }
+
+    return res.status(200).json(pedido);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ mensaje: 'Error del servidor' });
+  }
+};
+
+module.exports = { crear, misPedidos, listarTodos, cambiarEstado };

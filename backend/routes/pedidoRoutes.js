@@ -1,5 +1,5 @@
 const express = require('express');
-const { crear, misPedidos } = require('../controllers/pedidoController');
+const { crear, misPedidos, listarTodos, cambiarEstado } = require('../controllers/pedidoController');
 const { verificarToken, verificarRol } = require('../middlewares/authMiddleware');
 
 const router = express.Router();
@@ -8,6 +8,8 @@ const router = express.Router();
 router.post('/', verificarToken, verificarRol('cliente'), crear);
 router.get('/mis-pedidos', verificarToken, verificarRol('cliente'), misPedidos);
 
-// Las rutas del admin (GET / y PUT /:id/estado) las agrega el Área 4
+// Rutas solo para admin
+router.get('/', verificarToken, verificarRol('admin'), listarTodos);
+router.put('/:id/estado', verificarToken, verificarRol('admin'), cambiarEstado);
 
 module.exports = router;
